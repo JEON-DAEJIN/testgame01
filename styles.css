@@ -1,0 +1,285 @@
+:root {
+  --bg: #1b1f2a;
+  --panel: #252b3a;
+  --text: #f1f3f9;
+  --sub-text: #9aa2b8;
+  --neutral: #3a4256;
+  --win: #2fbf71;
+  --lose: #e5484d;
+  --tie: #f5a623;
+  --accent: #6c8dff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 24px 12px 48px;
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.subtitle {
+  margin: -8px 0 0;
+  color: var(--sub-text);
+  font-size: 0.9rem;
+}
+
+/* 점수판 */
+.scoreboard {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.score-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.score-label {
+  font-size: 0.95rem;
+  color: var(--sub-text);
+  font-weight: 600;
+}
+
+.score-num {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.score-vs {
+  padding: 0 12px;
+  color: var(--sub-text);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.score-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--neutral);
+  transition: background 0.2s ease;
+}
+
+.dot.filled-player {
+  background: var(--win);
+}
+
+.dot.filled-computer {
+  background: var(--lose);
+}
+
+/* 상태 배너 */
+.status-banner {
+  width: 100%;
+  text-align: center;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: var(--neutral);
+  font-weight: 700;
+  font-size: 1.05rem;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.status-banner.state-win {
+  background: var(--win);
+  color: #06251a;
+}
+
+.status-banner.state-lose {
+  background: var(--lose);
+  color: #2b0a0b;
+}
+
+.status-banner.state-tie {
+  background: var(--tie);
+  color: #2b1c00;
+}
+
+.status-banner.state-gameover-win {
+  background: var(--win);
+  color: #06251a;
+}
+
+.status-banner.state-gameover-lose {
+  background: var(--lose);
+  color: #2b0a0b;
+}
+
+/* 대결 표시 */
+.battle-display {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 18px 12px;
+}
+
+.battle-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.battle-emoji {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.battle-name {
+  font-size: 0.85rem;
+  color: var(--sub-text);
+}
+
+.battle-mid {
+  font-size: 1.1rem;
+  color: var(--sub-text);
+}
+
+/* 결과 문구 */
+.result-text {
+  margin: -8px 0 0;
+  min-height: 1.3em;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--sub-text);
+}
+
+/* 선택 버튼: 모바일 터치 친화적 크기 */
+.choices {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 88px;
+  border: none;
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.08s ease, background 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choice-btn:active {
+  transform: scale(0.94);
+  background: var(--accent);
+}
+
+.choice-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.choice-emoji {
+  font-size: 2.2rem;
+}
+
+.choice-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* 게임 종료 영역 */
+.game-over {
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 20px 16px;
+}
+
+.game-over.visible {
+  display: flex;
+}
+
+.game-over-text {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.btn-restart {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-restart:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 360px) {
+  .choice-emoji {
+    font-size: 1.9rem;
+  }
+  .choice-btn {
+    min-height: 78px;
+  }
+}

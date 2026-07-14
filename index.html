@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>가위바위보 3판 승부</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <h1 class="title">✊✌️✋ 가위바위보</h1>
+    <p class="subtitle">3승 먼저 내면 승리!</p>
+
+    <!-- 점수판 -->
+    <div class="scoreboard">
+      <div class="score-box">
+        <div class="score-label">나</div>
+        <div class="score-dots" id="playerDots">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <div class="score-num" id="playerScore">0</div>
+      </div>
+      <div class="score-vs">VS</div>
+      <div class="score-box">
+        <div class="score-label">컴퓨터</div>
+        <div class="score-dots" id="computerDots">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <div class="score-num" id="computerScore">0</div>
+      </div>
+    </div>
+
+    <!-- 게임 상태 배너 (색 + 문구) -->
+    <div class="status-banner" id="statusBanner">
+      <span id="statusText">가위·바위·보 중 하나를 선택하세요</span>
+    </div>
+
+    <!-- 대결 결과 표시 (내 선택 vs 컴퓨터 선택) -->
+    <div class="battle-display" id="battleDisplay">
+      <div class="battle-side">
+        <div class="battle-emoji" id="playerEmoji">❓</div>
+        <div class="battle-name">나</div>
+      </div>
+      <div class="battle-mid">🆚</div>
+      <div class="battle-side">
+        <div class="battle-emoji" id="computerEmoji">❓</div>
+        <div class="battle-name">컴퓨터</div>
+      </div>
+    </div>
+
+    <!-- 결과 문구 -->
+    <p class="result-text" id="resultText">&nbsp;</p>
+
+    <!-- 선택 버튼 -->
+    <div class="choices" id="choices">
+      <button class="choice-btn" data-choice="scissors" aria-label="가위">
+        <span class="choice-emoji">✌️</span>
+        <span class="choice-label">가위</span>
+      </button>
+      <button class="choice-btn" data-choice="rock" aria-label="바위">
+        <span class="choice-emoji">✊</span>
+        <span class="choice-label">바위</span>
+      </button>
+      <button class="choice-btn" data-choice="paper" aria-label="보">
+        <span class="choice-emoji">✋</span>
+        <span class="choice-label">보</span>
+      </button>
+    </div>
+
+    <!-- 게임 종료 시 노출 -->
+    <div class="game-over" id="gameOver">
+      <p class="game-over-text" id="gameOverText"></p>
+      <button class="btn-restart" id="restartBtn">🔄 다시하기</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
